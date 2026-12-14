@@ -96,6 +96,32 @@ const T = {
   }
 };
 
+Object.assign(T.en, {
+  guestbookLabel: 'A LITTLE LOVE FROM YOU',
+  rsvp: 'Leave Us a Wish',
+  see: 'Your words will make our special day even more memorable.',
+  name: 'Your Name',
+  fullName: 'Enter your name',
+  write: 'Your Message',
+  wishPlaceholder: 'Leave a little love for Kareem & Dina...',
+  send: 'Send Your Love ♡',
+  sent: 'Thank you for your beautiful wishes! ♡',
+  error: 'Your message could not be sent. Please try again.'
+});
+
+Object.assign(T.ar, {
+  guestbookLabel: 'كلمات من القلب',
+  rsvp: 'سيبولنا ذكرى حلوة',
+  see: 'كلماتكم الحلوة هتفضل ذكرى جميلة من يومنا المميز.',
+  name: 'اسمك',
+  fullName: 'اكتب اسمك',
+  write: 'رسالتك لينا',
+  wishPlaceholder: 'سيب كلمة حلوة لكريم ودينا...',
+  send: 'ابعت رسالتك ♡',
+  sent: 'شكرًا على كلامك الجميل ومشاركتك فرحتنا ♡',
+  error: 'لم يتم إرسال الرسالة، حاول مرة أخرى.'
+});
+
 let lang = 'en';
 let guests = 1;
 let opened = false;
@@ -309,39 +335,20 @@ $('#language').addEventListener('click', () => {
   render();
 });
 
-function guestUI() {
-  $('#guestCount').textContent = guests;
-  $('#minus').disabled = guests <= 1;
-  $('#plus').disabled = guests >= max;
-  $('#guestGroup').hidden = attendance() === 'no';
-}
-
-$('#minus').addEventListener('click', () => {
-  guests = Math.max(1, guests - 1);
-  guestUI();
-});
-
-$('#plus').addEventListener('click', () => {
-  guests = Math.min(max, guests + 1);
-  guestUI();
-});
-
-$$('input[name=attendance]').forEach((el) =>
-  el.addEventListener('change', guestUI)
-);
 
 $('#wish').addEventListener('input', () => {
-  $('#charCount').textContent = $('#wish').value.length + ' / 250';
+  $('#charCount').textContent =
+    $('#wish').value.length + ' / 250';
 });
 
 $('#rsvpForm').addEventListener('submit', async (e) => {
+
   e.preventDefault();
+
   if (busy) return;
 
   const data = {
     name: $('#guest').value.trim(),
-    attendance: attendance(),
-    guests: attendance() === 'yes' ? guests : 0,
     message: $('#wish').value.trim()
   };
 
@@ -350,58 +357,58 @@ $('#rsvpForm').addEventListener('submit', async (e) => {
     return;
   }
 
-  if (C.rsvpEndpoint) {
-    busy = true;
-    $('#send').disabled = true;
-    status('sending');
-
-    try {
-      const res = await fetch(C.rsvpEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify(data)
-      });
-
-      if (!res.ok) throw new Error();
-
-      status('sent');
-      e.target.reset();
-      guests = 1;
-      guestUI();
-      $('#charCount').textContent = '0 / 250';
-    } catch {
-      status('error');
-    } finally {
-      busy = false;
-      $('#send').disabled = false;
-    }
-  } else if (C.whatsapp) {
-    const msg =
-      lang === 'ar'
-        ? `تأكيد حضور حفل الخطوبة
-الاسم: ${data.name}
-الحضور: ${data.attendance === 'yes' ? 'نعم' : 'اعتذار'}
-عدد الحضور: ${data.guests}
-الرسالة: ${data.message}`
-        : `Engagement RSVP
-Name: ${data.name}
-Attendance: ${data.attendance === 'yes' ? 'Yes' : 'Decline'}
-Guests: ${data.guests}
-Message: ${data.message}`;
-
-    status('wa');
-    window.open(
-      'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg),
-      '_blank',
-      'noopener,noreferrer'
-    );
-  } else {
-    status('demo');
+  if (!data.message) {
+    $('#wish').focus();
+    return;
   }
+
+  if (!C.rsvpEndpoint) {
+    status('demo');
+    return;
+  }
+
+  busy = true;
+  $('#send').disabled = true;
+
+  status('sending');
+
+  try {
+
+    const res = await fetch(C.rsvpEndpoint, {
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    });
+
+    if (!res.ok) {
+      throw new Error('Sending failed');
+    }
+
+    status('sent');
+
+    e.target.reset();
+
+    $('#charCount').textContent = '0 / 250';
+
+  } catch (error) {
+
+    status('error');
+
+  } finally {
+
+    busy = false;
+
+    $('#send').disabled = false;
+
+  }
+
 });
+
 
 function esc(s) {
   return String(s)
@@ -447,7 +454,6 @@ $('#calendar').addEventListener('click', () => {
 });
 
 render();
-guestUI();
 updateTimer();
 setInterval(updateTimer, 1000);
 

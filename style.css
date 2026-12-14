@@ -150,3 +150,60 @@ footer p{font-size:16px;color:var(--muted)}
 @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(max-width:380px){.hero{padding-inline:10%;padding-top:72px}.section{padding:48px 18px}.rsvp form{padding:15px}.facts b{font-size:12px}.eyebrow{letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Luxury Guestbook */
+
+.rsvp .ornament {
+  margin: 25px auto;
+}
+
+.rsvp form {
+  padding: 28px 24px;
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #faf1e6
+  );
+  box-shadow: 0 15px 45px #a5825015;
+}
+
+.rsvp textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.rsvp input:focus,
+.rsvp textarea:focus {
+  border-color: #a58250;
+  box-shadow: 0 0 0 3px #a5825015;
+}
+
+#send {
+  min-height: 54px;
+  letter-spacing: 0.5px;
+}
+
+#status:not(:empty) {
+  padding: 15px;
+  margin-top: 18px;
+  border: 1px solid #decdb5;
+  border-radius: 15px;
+  background: #f3eadb;
+  color: #756044;
+  text-align: center;
+  animation: wishAppear 0.7s ease;
+}
+
+@keyframes wishAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
