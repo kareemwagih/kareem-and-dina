@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6eee3">
+  <title>Karim & Donia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="locked">
+<div id="floatingLayer" aria-hidden="true"></div>
+<main id="invitation" inert>
+  <section class="hero" id="home">
+    <button id="language" class="language" type="button">ENGLISH</button>
+    <div class="hero-copy">
+      <p class="eyebrow" lang="en" dir="ltr">THE ENGAGEMENT OF</p>
+      <div class="monogram" aria-hidden="true" dir="ltr">K<span>&amp;</span>D</div>
+      <p class="tiny" data-t="honor"></p>
+     
+      <p data-t="invite"></p>
+      <h1><span data-c="groom"></span><span class="join" aria-hidden="true">♡</span><span data-c="bride"></span></h1>
+      <p data-t="wish"></p>
+      <div class="ornament" aria-hidden="true">✧</div>
+      <div class="facts">
+        <div><span class="fact-icon">◷</span><b id="eventTime"></b><small data-t="time"></small></div>
+        <div><span class="fact-icon">⌖</span><b data-c="venue"></b><small data-t="place"></small></div>
+        <div><span class="fact-icon">▦</span><b id="eventDate"></b><small data-t="date"></small></div>
+      </div>
+    </div>
+    <a href="#countdown" class="scroll-cue"><span data-t="scroll"></span><span>⌄</span></a>
+  </section>
+  <section id="countdown" class="countdown">
+    <p class="eyebrow" lang="en">UNTIL OUR FOREVER</p>
+    <h2 data-t="countdown"></h2>
+    <div class="counter" dir="rtl">
+      <div><b id="days">00</b><small data-t="days"></small></div>
+      <div><b id="hours">00</b><small data-t="hours"></small></div>
+      <div><b id="minutes">00</b><small data-t="minutes"></small></div>
+      <div><b id="seconds">00</b><small data-t="seconds"></small></div>
+    </div>
+    <p data-t="soon"></p>
+  </section>
+  <section class="section message">
+    <img class="mini-seal" src="assets/seal.svg" alt="">
+    <p class="eyebrow" lang="en">SAVE THE DATE</p>
+    <h2 data-t="hearts"></h2>
+    <div class="ornament" aria-hidden="true">♡</div>
+    <p data-c="message"></p><p data-c="closing"></p>
+    <div class="event-detail"><b id="longDate"></b><span id="longTime"></span></div>
+    <button class="primary" type="button" id="calendar">▦ <span data-t="calendar"></span></button>
+    <p class="note" data-t="reminder"></p>
+  </section>
+  <section class="section rsvp" id="rsvp">
+    <p class="eyebrow" lang="en">KINDLY RSVP</p>
+    <h2 data-t="rsvp"></h2><p data-t="see"></p>
+    <form id="rsvpForm">
+      <label for="guest" data-t="name"></label>
+      <input id="guest" name="name" required maxlength="100" autocomplete="name" data-ph="fullName">
+      <fieldset><legend data-t="attend"></legend>
+        <div class="choices">
+          <label><input type="radio" name="attendance" value="yes" required><span data-t="yes"></span></label>
+          <label><input type="radio" name="attendance" value="no"><span data-t="no"></span></label>
+        </div>
+      </fieldset>
+      <div id="guestGroup"><label data-t="guestCount"></label>
+        <div class="stepper"><button type="button" id="minus" aria-label="−">−</button><div><output id="guestCount" aria-live="polite">1</output><small data-t="persons"></small></div><button type="button" id="plus" aria-label="+">+</button></div>
+        <p class="note" data-t="guestNote"></p>
+      </div>
+      <label for="wish" data-t="write"></label>
+      <textarea id="wish" name="message" maxlength="250" rows="4" data-ph="wishPlaceholder"></textarea>
+      <small id="charCount">0 / 250</small>
+      <button class="primary" id="send" type="submit" data-t="send"></button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+  <section class="section venue" id="venue">
+    <p class="eyebrow" lang="en">ENGAGEMENT VENUE</p>
+    <h2 data-t="venueHeading"></h2>
+    <h3 data-c="venue"></h3><p data-c="city"></p><p id="venueDate"></p>
+    <img id="venueImage" alt="" loading="lazy">
+    <div class="map-preview" hidden>
+      <iframe id="mapFrame" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <a class="primary" id="map" target="_blank" rel="noopener noreferrer">⌖ <span data-t="map"></span></a>
+    <p id="mapNote" class="note"></p>
+  </section>
+  <footer><div class="monogram" aria-hidden="true" dir="ltr">K<span>&amp;</span>D</div><span data-c="groom"></span> ♡ <span data-c="bride"></span><p data-t="thanks"></p></footer>
+</main>
+<button type="button" id="musicButton" class="music" aria-label="Music" hidden>♫</button>
+<button type="button" id="effectsButton" class="effects" aria-label="Toggle falling flowers" aria-pressed="true" hidden>❀</button>
+<audio id="audio" loop preload="auto"></audio>
+<div id="intro" class="intro">
+  <div class="envelope back"></div>
+  <div class="card-preview">
+    <img src="assets/card.png" alt="">
+    <div class="silk"></div>
+    <div class="ribbon"><div class="ribbon-left"></div><div class="ribbon-right"></div><img src="assets/bow.svg" alt=""></div>
+  </div>
+  <div class="envelope lower"></div><div class="envelope flap"></div>
+  <div class="intro-title" lang="en" dir="ltr">AN ENGAGEMENT TO CELEBRATE</div>
+  <button class="seal-button" id="open" type="button" aria-label="افتح الدعوة"><img src="assets/seal.svg" alt=""><span>اضغط لفتح الدعوة</span></button>
+  <button id="skip" type="button" hidden>تخطي الحركة</button>
+</div>
+</body>
+</html>
